@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="787" height="555" viewBox="0 0 787 555">
+<rect width="787" height="555" fill="#203d3a"/>
+<path d="M115 8 L738 30 L758 285 L622 540 L485 545 L170 308 L55 110 Z" fill="#49654a" stroke="#9caf89" stroke-width="3"/>
+<polygon points="274,244 298,241 322,257 314,292 285,300 269,278" fill="#669da8" stroke="#91bbc2" stroke-width="2"/>
+<polygon points="342,291 369,289 379,317 363,337 340,327" fill="#669da8" stroke="#91bbc2" stroke-width="2"/>
+<polygon points="405,328 435,340 444,370 422,384 403,364" fill="#669da8" stroke="#91bbc2" stroke-width="2"/>
+<polygon points="466,419 484,425 494,454 517,467 541,483 544,508 510,505 493,478 470,467" fill="#669da8" stroke="#91bbc2" stroke-width="2"/>
+<polyline points="115,18 260,14 414,14 545,24 731,47 744,155 742,286 682,414 611,518 485,529 370,455 276,388 175,299 102,205 66,108 115,18" fill="none" stroke="#b7b89d" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="115,18 260,14 414,14 545,24 731,47 744,155 742,286 682,414 611,518 485,529 370,455 276,388 175,299 102,205 66,108 115,18" fill="none" stroke="#637575" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="260,14 248,98 269,145 340,198 420,258 507,314 603,386 682,414" fill="none" stroke="#b7b89d" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="260,14 248,98 269,145 340,198 420,258 507,314 603,386 682,414" fill="none" stroke="#637575" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="416,14 411,95 400,164 360,227 320,281 270,338 276,388" fill="none" stroke="#b7b89d" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="416,14 411,95 400,164 360,227 320,281 270,338 276,388" fill="none" stroke="#637575" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="545,24 528,98 503,158 464,211 420,258 386,315 347,374 315,426 309,447" fill="none" stroke="#b7b89d" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="545,24 528,98 503,158 464,211 420,258 386,315 347,374 315,426 309,447" fill="none" stroke="#637575" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="731,47 667,44 643,95 612,153 601,225 565,291 535,347 531,418 485,529" fill="none" stroke="#b7b89d" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="731,47 667,44 643,95 612,153 601,225 565,291 535,347 531,418 485,529" fill="none" stroke="#637575" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="248,98 411,95 528,98 643,95 737,109" fill="none" stroke="#b7b89d" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="248,98 411,95 528,98 643,95 737,109" fill="none" stroke="#637575" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="102,205 184,162 221,134 269,145" fill="none" stroke="#b7b89d" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="102,205 184,162 221,134 269,145" fill="none" stroke="#637575" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="175,299 184,240 221,192 302,191 340,198" fill="none" stroke="#b7b89d" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="175,299 184,240 221,192 302,191 340,198" fill="none" stroke="#637575" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="221,192 260,239 320,281" fill="none" stroke="#b7b89d" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="221,192 260,239 320,281" fill="none" stroke="#637575" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="400,164 464,211 503,158 612,153 741,146" fill="none" stroke="#b7b89d" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="400,164 464,211 503,158 612,153 741,146" fill="none" stroke="#637575" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="464,211 601,225" fill="none" stroke="#b7b89d" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="464,211 601,225" fill="none" stroke="#637575" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="420,258 482,254 565,291 627,331 712,351" fill="none" stroke="#b7b89d" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="420,258 482,254 565,291 627,331 712,351" fill="none" stroke="#637575" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="347,374 403,408 473,409 531,418 638,423" fill="none" stroke="#b7b89d" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="347,374 403,408 473,409 531,418 638,423" fill="none" stroke="#637575" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="370,455 436,471 524,472 605,475" fill="none" stroke="#b7b89d" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="370,455 436,471 524,472 605,475" fill="none" stroke="#637575" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="603,386 638,423 611,518" fill="none" stroke="#b7b89d" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="603,386 638,423 611,518" fill="none" stroke="#637575" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="528,98 573,118 612,153" fill="none" stroke="#b7b89d" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="528,98 573,118 612,153" fill="none" stroke="#637575" stroke-width="9" stroke-linejoin="round"/>
+<rect x="255.0" y="42.5" width="70" height="45" rx="3" fill="#ced2b5" stroke="#80927d" stroke-width="2"/><text x="290" y="99.5" text-anchor="middle" fill="#eff1d9" font-family="Microsoft YaHei,sans-serif" font-size="11">教学区</text>
+<rect x="373.0" y="31.0" width="32" height="30" rx="3" fill="#ced2b5" stroke="#80927d" stroke-width="2"/><text x="389" y="73.0" text-anchor="middle" fill="#eff1d9" font-family="Microsoft YaHei,sans-serif" font-size="11">体育馆</text>
+<rect x="468.5" y="42.0" width="43" height="56" rx="3" fill="#ced2b5" stroke="#80927d" stroke-width="2"/><text x="490" y="110.0" text-anchor="middle" fill="#eff1d9" font-family="Microsoft YaHei,sans-serif" font-size="11">运动场</text>
+<rect x="164.0" y="91.0" width="42" height="30" rx="3" fill="#ced2b5" stroke="#80927d" stroke-width="2"/><text x="185" y="133.0" text-anchor="middle" fill="#eff1d9" font-family="Microsoft YaHei,sans-serif" font-size="11">汽车学院片区</text>
+<rect x="278.5" y="136.0" width="55" height="30" rx="3" fill="#ced2b5" stroke="#80927d" stroke-width="2"/><text x="306" y="178.0" text-anchor="middle" fill="#eff1d9" font-family="Microsoft YaHei,sans-serif" font-size="11">实验教学区</text>
+<rect x="435.0" y="226.0" width="50" height="26" rx="3" fill="#ced2b5" stroke="#80927d" stroke-width="2"/><text x="460" y="264.0" text-anchor="middle" fill="#eff1d9" font-family="Microsoft YaHei,sans-serif" font-size="11">图书馆片区</text>
+<rect x="469.5" y="272.5" width="47" height="27" rx="3" fill="#ced2b5" stroke="#80927d" stroke-width="2"/><text x="493" y="311.5" text-anchor="middle" fill="#eff1d9" font-family="Microsoft YaHei,sans-serif" font-size="11">学院楼群</text>
+<rect x="650.0" y="174.0" width="56" height="60" rx="3" fill="#ced2b5" stroke="#80927d" stroke-width="2"/><text x="678" y="246.0" text-anchor="middle" fill="#eff1d9" font-family="Microsoft YaHei,sans-serif" font-size="11">学生生活区</text>
+<rect x="552.5" y="101.5" width="37" height="23" rx="3" fill="#ced2b5" stroke="#80927d" stroke-width="2"/><text x="571" y="136.5" text-anchor="middle" fill="#eff1d9" font-family="Microsoft YaHei,sans-serif" font-size="11">生活服务区</text>
+<rect x="538.0" y="426.0" width="68" height="32" rx="3" fill="#ced2b5" stroke="#80927d" stroke-width="2"/><text x="572" y="470.0" text-anchor="middle" fill="#eff1d9" font-family="Microsoft YaHei,sans-serif" font-size="11">科研片区</text>
+<rect x="308.0" y="389.0" width="30" height="24" rx="3" fill="#ced2b5" stroke="#80927d" stroke-width="2"/><text x="323" y="425.0" text-anchor="middle" fill="#eff1d9" font-family="Microsoft YaHei,sans-serif" font-size="11">校区入口广场</text>
+<text x="22" y="492" fill="#e4e9d4" font-size="17">同济大学 · 嘉定校区</text>
+<text x="22" y="513" fill="#bcccb8" font-size="11">校方平面图参考 · 简化仿真路网 · 非测绘地图</text>
+<text x="755" y="40" fill="#e4e9d4" font-size="15">图上方 ↑</text>
+</svg>

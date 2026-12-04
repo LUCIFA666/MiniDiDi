@@ -13,6 +13,7 @@
 #include <tuple>
 #include <vector>
 #include "json.hpp"
+#include "campus_map.hpp"
 
 namespace mini {
 using json = nlohmann::json;
@@ -28,8 +29,18 @@ inline int manhattan(Cell a,Cell b){return std::abs(a.x-b.x)+std::abs(a.y-b.y);}
 
 struct Grid {
     int width=23,height=19;
+    std::string id="classic";
+    std::set<Cell> campus_roads;
+    json campus;
+    explicit Grid(std::string map_id="classic"):id(std::move(map_id)){
+        if(id=="tongji-jiading"){
+            campus=json::parse(JIADING_MAP_JSON);width=campus.at("width");height=campus.at("height");
+            for(const auto& p:campus.at("roads"))campus_roads.insert(p.get<Cell>());
+        }else if(id!="classic")throw std::invalid_argument("map classic/tongji-jiading");
+    }
     bool road(Cell p) const {
         if(p.x<0||p.y<0||p.x>=width||p.y>=height)return false;
+        if(id=="tongji-jiading")return campus_roads.count(p)>0;
         return !(p.x%6>=2 && p.x%6<=3 && p.y%6>=2 && p.y%6<=3);
     }
     std::vector<Cell> cells() const {
@@ -63,7 +74,9 @@ struct Grid {
     json as_json() const {
         std::vector<Cell> blocks;
         for(int y=0;y<height;++y)for(int x=0;x<width;++x)if(!road({x,y}))blocks.push_back({x,y});
-        return {{"width",width},{"height",height},{"cell_meters",1.0},{"obstacles",blocks},{"version",1}};
+        json result=id=="tongji-jiading"?campus:json{{"id","classic"},{"name","经典网格"},{"version",1}};
+        result["width"]=width;result["height"]=height;result["cell_meters"]=1.0;result["obstacles"]=blocks;
+        return result;
     }
 };
 
@@ -116,10 +129,11 @@ public:
     std::string strategy="balanced";
     bool generate_forever=true;
     std::mt19937 rng;
-    explicit World(int seed_=42,std::string strategy_="balanced",bool endless=true)
-        :seed(seed_),strategy(std::move(strategy_)),generate_forever(endless),rng(uint32_t(seed_)){
+    explicit World(int seed_=42,std::string strategy_="balanced",bool endless=true,std::string map_id="classic")
+        :grid(std::move(map_id)),seed(seed_),strategy(std::move(strategy_)),generate_forever(endless),rng(uint32_t(seed_)){
         if(strategy!="nearest"&&strategy!="balanced")throw std::invalid_argument("unknown strategy");
         std::array<Cell,5> starts{{{0,0},{22,0},{0,18},{22,18},{11,9}}};
+        if(grid.id=="tongji-jiading")for(int i=0;i<5;++i)starts[i]=grid.campus.at("stops").at(i).get<Cell>();
         for(int i=0;i<5;++i){Vehicle c;c.id="V0"+std::to_string(i+1);c.cell=c.goal=c.command=starts[i];c.px=c.cell.x;c.py=c.cell.y;cars.push_back(c);}
         auto roads=grid.cells();std::uniform_int_distribution<int> choice(0,int(roads.size())-1);
         // Materialize exogenous demand before either strategy runs; dispatch never consumes this RNG.
@@ -279,9 +293,9 @@ public:
         return {{"tick",tick},{"seed",seed},{"strategy",strategy},{"map",grid.as_json()},{"vehicles",cs},{"orders",os},{"metrics",metrics()},{"events",events}};
     }
 };
-inline json compare(int seed,int steps){
-    json result={{"seed",seed},{"steps",steps},{"order_count",80},{"vehicle_count",5},{"results",json::array()}};
-    for(std::string policy:{"nearest","balanced"}){World w(seed,policy,false);for(int t=0;t<steps;++t)w.step();result["results"].push_back({{"strategy",policy},{"metrics",w.metrics()}});}
+inline json compare(int seed,int steps,std::string map_id="classic"){
+    json result={{"seed",seed},{"steps",steps},{"map_id",map_id},{"order_count",80},{"vehicle_count",5},{"results",json::array()}};
+    for(std::string policy:{"nearest","balanced"}){World w(seed,policy,false,map_id);for(int t=0;t<steps;++t)w.step();result["results"].push_back({{"strategy",policy},{"metrics",w.metrics()}});}
     result["note"]="同地图、同初始车辆、同到达时刻和起终点；不接入外部设备。等待时间仅统计已接到乘客的订单，同时报告未完成数和未上车累计等待，避免只比较已完成样本。";
     return result;
 }

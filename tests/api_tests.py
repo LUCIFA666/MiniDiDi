@@ -52,6 +52,14 @@ def main():
         assert len(initial["vehicles"]) == 5
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/") as r:
             assert "城市调度实验室" in r.read().decode()
+        assert initial["map"]["id"] == "tongji-jiading"
+        assert call("map")["id"] == initial["map"]["id"]
+        call("reset", {"map": "missing-campus"}, 400)
+        assert call("map")["id"] == "tongji-jiading"
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/jiading.svg") as r:
+            assert '<svg' in r.read().decode('utf-8')
+        call("reset", {"map": "classic"})
+        assert call("map")["id"] == "classic"
         call("control", {"paused": True})
         tick = call("state")["tick"]
         time.sleep(.4)
@@ -104,6 +112,10 @@ def main():
         call("reset", {"seed": 42})
         call("devices/phone", {**packet, "seq": 2}, 401)
         assert len(call("state")["vehicles"]) == 5
+        call("reset", {"map": "tongji-jiading"})
+        campus=call("state")
+        roads={(p['x'],p['y']) for p in campus['map']['roads']}
+        assert all((v['cell']['x'],v['cell']['y']) in roads for v in campus['vehicles'])
         print("PASS HTTP: autonomous start, static assets, pause, validation, sessions, replay rejection")
         print("PASS HTTP: MATLAB protocol delivery, phone telemetry, lease timeout, reconnect, reset, export")
     finally:

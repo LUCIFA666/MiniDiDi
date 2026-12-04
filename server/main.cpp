@@ -19,7 +19,7 @@ int main(int argc,char** argv){
             else throw std::invalid_argument("unknown argument: "+a);
         }
         if(port<1||port>65535)throw std::invalid_argument("port 1..65535");
-        World world(seed);std::mutex mu;bool paused=false;double speed=3.0;std::atomic<bool> running{true};
+        World world(seed,"balanced",true,"tongji-jiading");std::mutex mu;bool paused=false;double speed=3.0;std::atomic<bool> running{true};
         json phone={{"connected",false}};std::string matlab_session,phone_session;
         int matlab_index=-1;int64_t matlab_seq=-1,phone_seq=-1;
         Clock::time_point matlab_seen{},phone_seen{};
@@ -32,7 +32,7 @@ int main(int argc,char** argv){
         auto body=[](const httplib::Request& req)->json{auto j=json::parse(req.body);if(!j.is_object())throw std::invalid_argument("JSON object required");return j;};
         app.Get("/api/health",[&](const auto&,auto& res){reply(res,{{"ok",true},{"service","MiniDiDi"},{"version","1.0.0"}});});
         app.Get("/api/state",[&](const auto&,auto& res){std::lock_guard<std::mutex> lock(mu);auto s=world.state();s["paused"]=paused;s["speed"]=speed;s["phone"]=phone;s["tick_seconds"]=1;reply(res,s);});
-        app.Get("/api/map",[&](const auto&,auto& res){reply(res,Grid().as_json());});
+        app.Get("/api/map",[&](const auto&,auto& res){std::lock_guard<std::mutex> lock(mu);reply(res,world.grid.as_json());});
         app.Post("/api/control",[&](const auto& req,auto& res){auto j=body(req);std::lock_guard<std::mutex> lock(mu);
             double next_speed=j.value("speed",speed);bool next_paused=j.value("paused",paused);std::string next_strategy=j.value("strategy",world.strategy);
             if(!std::isfinite(next_speed)||next_speed<.5||next_speed>15)throw std::invalid_argument("speed 0.5..15");
@@ -40,11 +40,11 @@ int main(int argc,char** argv){
             speed=next_speed;paused=next_paused;world.strategy=next_strategy;
             reply(res,{{"ok",true}});
         });
-        app.Post("/api/reset",[&](const auto& req,auto& res){auto j=body(req);int s=j.value("seed",42);std::string policy=j.value("strategy",std::string("balanced"));World replacement(s,policy);std::lock_guard<std::mutex> lock(mu);
+        app.Post("/api/reset",[&](const auto& req,auto& res){auto j=body(req);int s=j.value("seed",42);std::string policy=j.value("strategy",std::string("balanced"));std::lock_guard<std::mutex> lock(mu);World replacement(s,policy,true,j.value("map",world.grid.id));
             world=std::move(replacement);matlab_index=-1;matlab_session.clear();phone_session.clear();matlab_seq=phone_seq=-1;phone={{"connected",false}};paused=false;reply(res,{{"ok",true},{"seed",s}});
         });
         app.Post("/api/orders",[&](const auto& req,auto& res){auto j=body(req);Cell a=j.at("pickup").template get<Cell>(),b=j.at("dropoff").template get<Cell>();std::lock_guard<std::mutex> lock(mu);world.add_order(a,b);reply(res,{{"ok",true},{"id",world.orders.back().id}});});
-        app.Post("/api/compare",[&](const auto& req,auto& res){auto j=body(req);int steps=j.value("steps",1200);if(steps<100||steps>3000)throw std::invalid_argument("steps 100..3000");reply(res,compare(j.value("seed",42),steps));});
+        app.Post("/api/compare",[&](const auto& req,auto& res){auto j=body(req);int steps=j.value("steps",1200);if(steps<100||steps>3000)throw std::invalid_argument("steps 100..3000");std::string map_id;{std::lock_guard<std::mutex> lock(mu);map_id=j.value("map",world.grid.id);}reply(res,compare(j.value("seed",42),steps,map_id));});
         app.Post("/api/devices/register",[&](const auto& req,auto& res){auto j=body(req);std::string kind=j.at("kind");std::lock_guard<std::mutex> lock(mu);
             if(kind=="matlab"){
                 matlab_index=world.ensure_matlab();matlab_session=new_session();matlab_seq=-1;matlab_seen=Clock::now();world.cars[matlab_index].connected=true;

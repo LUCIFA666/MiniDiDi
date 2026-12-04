@@ -25,5 +25,13 @@ int main(){try{
     for(int t=0;t<400;++t){w.step();auto c=w.cars[m];if(c.has_command)w.matlab_pose(m,c.command.x,c.command.y,0,c.command_id);}
     check(w.cars[m].completed>0,"MATLAB vehicle never completed an order");
     rejects([&]{w.matlab_pose(m,w.cars[m].px,w.cars[m].py,0,-1);});
+    Grid campus("tongji-jiading");auto roads=campus.cells();
+    for(auto stop:campus.campus.at("stops"))check(campus.road(stop.get<Cell>()),"campus stop off road");
+    for(Cell q:roads)check(!campus.path(roads.front(),q).empty(),"disconnected campus road");
+    for(std::string policy:{"nearest","balanced"}){World campus_world(42,policy,false,"tongji-jiading");
+        for(int t=0;t<2000;++t)campus_world.step();
+        std::cout<<"Campus "<<policy<<": "<<campus_world.metrics().dump()<<"\n";
+        check(campus_world.metrics()["completed"]==80,"campus workload unfinished");
+        check(campus_world.metrics()["collisions"]==0,"campus collision");}
     std::cout<<"PASS external authority, reconnect, corridor validation\nAll core checks passed.\n";return 0;
 }catch(const std::exception& e){std::cerr<<"FAIL: "<<e.what()<<'\n';return 1;}}
