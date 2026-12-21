@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MiniDiDi · 城市调度实验室</title>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v=stack2">
   <script type="importmap">{"imports":{"three":"/vendor/three.module.js","three/addons/":"/vendor/"}}</script>
 </head>
 <body>
   <aside class="rail"><a class="brand" href="/" aria-label="MiniDiDi 首页">m<span>·</span></a><div class="rail-line"></div><button class="rail-button selected" title="数字世界" aria-label="数字世界">▦</button><button id="rail-compare" class="rail-button" title="调度实验" aria-label="调度实验">◴</button><a class="rail-button" href="/api/export" title="导出运行数据" aria-label="导出运行数据">↓</a><span class="rail-caption">TONGJI<br>DESIGN C</span></aside>
   <main>
-    <header><div><div class="eyebrow">AUTONOMOUS MOBILITY LAB <span>/ 01</span></div><h1>城市调度实验室<span class="title-dot">.</span></h1><p class="intro">让每一次出发，都有更好的路径。</p></div><div class="header-right"><span id="connection" class="connection"><i></i>正在连接</span><span class="project-tag">MiniDiDi <b>数字孪生</b></span></div></header>
+    <header><div><div class="eyebrow">AUTONOMOUS MOBILITY LAB <span>/ 01</span></div><h1>城市调度实验室<span class="title-dot">.</span></h1><p class="intro">让每一次出发，都有更好的路径。</p></div><div class="header-right"><span id="connection" class="connection"><i></i>正在连接</span><a class="project-tag" style="display:inline-flex;text-decoration:none" href="#matlab">MATLAB ↓</a></div></header>
     <section class="metrics" aria-label="运行指标">
       <article class="metric"><span>在线车辆 <small>FLEET</small></span><div><strong id="metric-fleet">—</strong><em>辆</em><svg viewBox="0 0 100 24"><path d="M0 20 L16 20 L28 14 L45 14 L59 7 L75 7 L90 3 L100 3"/></svg></div><p id="fleet-caption">5 辆自主数字车 · 等待服务端</p></article>
       <article class="metric"><span>已完成订单 <small>COMPLETED</small></span><div><strong id="metric-complete">—</strong><em>单</em><span class="metric-icon">↗</span></div><p id="complete-caption">每一次接送，实时记录</p></article>
@@ -18,7 +18,7 @@
     </section>
     <section class="workspace">
       <article class="map-card">
-        <div class="section-header"><div class="section-title"><span class="live-dot"></span><h2>数字世界</h2><span class="muted">LIVE WORLD</span></div><div class="map-options"><select id="map-choice" aria-label="仿真地图"><option value="tongji-jiading">嘉定校区</option><option value="classic">经典网格</option></select><div class="view-toggle"><button id="view-3d" class="active">3D 视图</button><button id="view-2d">2D 视图</button></div></div></div>
+        <div class="section-header"><div class="section-title"><span class="live-dot"></span><h2>数字世界</h2><span class="muted">LIVE WORLD</span></div><div class="map-options"><select id="map-choice" aria-label="仿真地图"><option value="tongji-jiading">嘉定校区</option></select><div class="view-toggle"><button id="view-3d" class="active">3D 视图</button><button id="view-2d">2D 视图</button></div></div></div>
         <div id="world-view"><div class="map-top"><span class="map-city" id="map-title">同济大学嘉定校区</span><span id="clock">T + 0000 s</span></div><div id="canvas-host"></div><div class="map-bottom"><span>状态环 <i class="legend-dot green"></i>空闲 <i class="legend-dot orange"></i>接客 <i class="legend-dot blue"></i>载客</span><span id="map-hint">拖动旋转 · 滚轮缩放 · 点击车辆查看路线</span></div><div id="map-error" hidden></div></div>
         <div class="control-bar"><button id="pause" class="primary">Ⅱ 暂停仿真</button><label class="speed-label">仿真速度 <select id="speed"><option value="1">1×</option><option value="3" selected>3×</option><option value="6">6×</option><option value="12">12×</option></select></label><label class="policy-label">调度策略 <select id="strategy"><option value="balanced">批量均衡调度</option><option value="nearest">最近空车优先</option></select></label><button id="reset" class="text-button">↻ 重置</button></div>
       </article>
@@ -29,12 +29,12 @@
       <article class="experiment-card"><div class="experiment-top"><span class="eyebrow">SCHEDULING EXPERIMENT</span><span class="experiment-symbol">↗</span></div><h2>相同订单，两种决策。</h2><p>固定地图、车辆与订单种子，比较等待时间、里程和完成率。</p><button id="compare" class="experiment-button">运行策略对比 <span>→</span></button></article>
     </section>
     <section class="integration-grid">
-      <article class="device-card"><span class="device-icon">M</span><div><h3>MATLAB 模拟车 <span id="matlab-status" class="device-status">未接入</span></h3><p id="matlab-detail">独立运动控制 · 网络状态同步 · M01</p></div><span class="device-type">DIGITAL TWIN</span></article>
+      <article id="matlab"><div class="device-card"><span class="device-icon">M</span><div><h3>MATLAB 模拟车 <span id="matlab-status" class="device-status">未接入</span></h3><p id="matlab-detail">独立运动控制 · 网络状态同步 · M01</p></div><a href="#world-view" style="margin-left:auto;color:#42654c">返回调度地图 ↑</a></div><canvas id="matlab-map" width="1600" height="900" aria-label="MATLAB 模拟车 M01 与嘉定校区实时车队"></canvas></article>
       <article class="device-card phone-card"><span class="device-icon phone-icon">P</span><div><h3>手机传感器 <span id="phone-status" class="device-status">未接入</span></h3><p id="phone-detail">IMU + GNSS · 本地位姿估计 · P01</p></div><canvas id="phone-pose" width="110" height="60" aria-label="手机独立实验区位姿"></canvas></article>
     </section>
     <div class="campus-source">校园地图：参照同济大学基建处平面图描绘的简化路网，仿真距离不等于实际校园距离。 <a href="https://jjc.tongji.edu.cn/images/jdxq.jpg" target="_blank" rel="noopener">查看校方原图 ↗</a></div><footer><span>MiniDiDi / 综合设计与实践 C</span><span>自主运行 · 全局调度 · 多端协同</span><a href="/api/export">导出本次运行数据 ↗</a></footer>
   </main>
   <dialog id="comparison"><div class="dialog-header"><div><div class="eyebrow">REPRODUCIBLE BENCHMARK</div><h2>调度策略对比</h2></div><button id="close-dialog" aria-label="关闭">×</button></div><p>5 辆车 · 80 笔固定订单 · 1,200 仿真秒 · 独立实验，不改变演示状态</p><div id="comparison-body"></div><div class="dialog-actions"><button id="download-comparison" class="primary" disabled>下载实验 JSON</button><span id="compare-seed" class="muted"></span></div></dialog>
   <div id="toast" role="status" hidden></div>
-  <script type="module" src="/app.js"></script>
+  <script type="module" src="/app.js?v=stack2"></script>
 </body></html>

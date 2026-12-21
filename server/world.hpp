@@ -32,9 +32,17 @@ struct Grid {
     std::string id="classic";
     std::set<Cell> campus_roads;
     json campus;
+    std::map<Cell,std::vector<Cell>> links;
+    int estimate(Cell a,Cell b) const {
+        return links.empty()?manhattan(a,b):int(std::hypot(a.x-b.x,a.y-b.y)/33);
+    }
     explicit Grid(std::string map_id="classic"):id(std::move(map_id)){
         if(id=="tongji-jiading"){
             campus=json::parse(JIADING_MAP_JSON);width=campus.at("width");height=campus.at("height");
+            for(auto& e:campus.at("edges")){
+                Cell a{e[0][0],e[0][1]},b{e[1][0],e[1][1]};
+                links[a].push_back(b);links[b].push_back(a);
+            }
             for(const auto& p:campus.at("roads"))campus_roads.insert(p.get<Cell>());
         }else if(id!="classic")throw std::invalid_argument("map classic/tongji-jiading");
     }
@@ -45,12 +53,14 @@ struct Grid {
     }
     std::vector<Cell> cells() const {
         std::vector<Cell> r;
+        if(!links.empty())return {campus_roads.begin(),campus_roads.end()};
         for(int y=0;y<height;++y)for(int x=0;x<width;++x)if(road({x,y}))r.push_back({x,y});
         return r;
     }
     std::vector<Cell> neighbors(Cell p,bool wait=false) const {
         std::vector<Cell> r;
-        for(auto d:std::array<Cell,4>{{{1,0},{0,1},{-1,0},{0,-1}}}){
+        if(!links.empty())r=links.at(p);
+        else for(auto d:std::array<Cell,4>{{{1,0},{0,1},{-1,0},{0,-1}}}){
             Cell q{p.x+d.x,p.y+d.y};if(road(q))r.push_back(q);
         }
         if(wait)r.push_back(p);
@@ -61,17 +71,18 @@ struct Grid {
         using Node=std::tuple<int,int,int,int>;
         std::priority_queue<Node,std::vector<Node>,std::greater<Node>> open;
         std::map<Cell,int> distance;std::map<Cell,Cell> parent;
-        open.emplace(manhattan(start,goal),0,start.x,start.y);distance[start]=0;
+        open.emplace(estimate(start,goal),0,start.x,start.y);distance[start]=0;
         while(!open.empty()){
             auto [f,g,x,y]=open.top();open.pop();(void)f;
             Cell p{x,y};if(distance[p]!=g)continue;
             if(p==goal){std::vector<Cell> r{p};while(p!=start){p=parent[p];r.push_back(p);}std::reverse(r.begin(),r.end());return r;}
             for(Cell q:neighbors(p))if(!blocked.count(q)&&(!distance.count(q)||g+1<distance[q])){
-                distance[q]=g+1;parent[q]=p;open.emplace(g+1+manhattan(q,goal),g+1,q.x,q.y);
+                distance[q]=g+1;parent[q]=p;open.emplace(g+1+estimate(q,goal),g+1,q.x,q.y);
             }
         }return {};
     }
     json as_json() const {
+        if(!links.empty())return campus;
         std::vector<Cell> blocks;
         for(int y=0;y<height;++y)for(int x=0;x<width;++x)if(!road({x,y}))blocks.push_back({x,y});
         json result=id=="tongji-jiading"?campus:json{{"id","classic"},{"name","经典网格"},{"version",1}};
@@ -191,12 +202,12 @@ public:
         using Key=std::pair<int,Cell>;using Node=std::tuple<int,int,int,int>;
         std::priority_queue<Node,std::vector<Node>,std::greater<Node>> open;
         std::set<Key> seen;std::map<Key,Key> parent;
-        Key initial{0,start},best=initial;int best_h=manhattan(start,goal);
+        Key initial{0,start},best=initial;int best_h=grid.estimate(start,goal);
         auto can_hold=[&](Cell p,int t){for(int future=t+1;future<=H;++future){auto it=vertices.find({future,p});if(it!=vertices.end()&&it->second!=owner)return false;}return true;};
         open.emplace(best_h,0,start.x,start.y);seen.insert(initial);
         while(!open.empty()){
             auto [f,t,x,y]=open.top();open.pop();(void)f;Cell p{x,y};Key k{t,p};
-            int h=manhattan(p,goal);
+            int h=grid.estimate(p,goal);
             if(h<best_h&&can_hold(p,t)){best=k;best_h=h;}
             if(p==goal&&can_hold(p,t)){best=k;break;}
             if(t>=H)continue;
@@ -205,7 +216,7 @@ public:
                 if(it!=vertices.end()&&it->second!=owner)continue;
                 if(edges.count({t+1,q,p}))continue;
                 Key nk{t+1,q};if(!seen.insert(nk).second)continue;
-                parent[nk]=k;open.emplace(t+1+manhattan(q,goal),t+1,q.x,q.y);
+                parent[nk]=k;open.emplace(t+1+grid.estimate(q,goal),t+1,q.x,q.y);
             }
         }
         std::vector<Cell> r{best.second};while(best!=initial){best=parent.at(best);r.push_back(best.second);}std::reverse(r.begin(),r.end());return r;
@@ -222,9 +233,19 @@ public:
         });
         std::vector<Cell> next;for(auto& c:cars)next.push_back(c.cell);
         for(int i:priority){auto& c=cars[i];
-            if(c.kind!="virtual"||c.order<0)continue;
+            if(c.kind!="virtual")continue;
+            // Clear occupied destinations without crossing a reserved edge.
+            Cell target=c.goal;
+            if(c.order<0 || c.blocked_ticks>=4){
+                bool yield=c.order>=0;
+                for(auto& other:cars)if(other.order>=0 && other.goal==c.cell)yield=true;
+                if(!yield)continue;
+                auto choices=grid.neighbors(c.cell);
+                for(auto q:choices)if(!vertices.count({1,q})){target=q;break;}
+                if(c.order<0 && target==c.cell)continue;
+            }
             for(int t=1;t<=H;++t){auto it=vertices.find({t,c.cell});if(it!=vertices.end()&&it->second==i)vertices.erase(it);}
-            c.route=cooperative_path(c.cell,c.goal,vertices,edges,i);
+            c.route=cooperative_path(c.cell,target,vertices,edges,i);
             if(c.route.size()>1)next[i]=c.route[1];
             for(int t=1;t<=H;++t){Cell p=c.route[std::min(size_t(t),c.route.size()-1)];Cell prev=c.route[std::min(size_t(t-1),c.route.size()-1)];vertices[{t,p}]=i;edges.insert({t,prev,p});}
             if(next[i]==c.cell){++c.blocked_ticks;++avoided_moves;}else c.blocked_ticks=0;
